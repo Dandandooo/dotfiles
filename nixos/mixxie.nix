@@ -30,19 +30,20 @@
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [];
     shell = pkgs.zsh;
+    linger = true;  # start user services (rex) at boot without a login
   };
 
 
   ###### MANAGEMENT ###### 
-  # Nightly reboot at 03:30 (minecraft servers get a graceful `stop` via their systemd units)
-  systemd.timers.nightly-reboot = {
+  # Weekly reboot Monday 03:30 (minecraft servers get a graceful `stop` via their systemd units)
+  systemd.timers.weekly-reboot = {
     wantedBy = [ "timers.target" ];
     timerConfig = {
-      OnCalendar = "*-*-* 03:30:00";
+      OnCalendar = "Mon *-*-* 03:30:00";
       Persistent = false;
     };
   };
-  systemd.services.nightly-reboot = {
+  systemd.services.weekly-reboot = {
     serviceConfig.Type = "oneshot";
     script = "${pkgs.systemd}/bin/systemctl reboot";
   };

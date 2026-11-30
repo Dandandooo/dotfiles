@@ -16,9 +16,14 @@
             simulation-distance = 10;
 
             spawn-protection = 0;
+
+            # Stop ticking the world after 5 min with nobody online.
+            pause-when-empty-seconds = 300;
         };
         _whitelist = import ./whitelist.nix;
-        _jvmOpts = "-Xmx8G -Xms4G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1";
+        _jvmOpts = "-Xmx8G -Xms4G ${_gcOpts}";
+        # Aikar's G1GC flags (the <12G variant)
+        _gcOpts = "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1";
         basePort = 2500;
     in {
         paper-21_11 = {
@@ -45,13 +50,14 @@
 
         paper-26_3 = {
             enable = true;
-            autoStart = false;
+            autoStart = true;
             package = pkgs.paperServers.paper-26_3;
             whitelist = _whitelist;
             serverProperties = {
                 server-port = basePort + 3;
             } // _serverProperties;
-            jvmOpts = _jvmOpts;
+            # 2 players: 3G is plenty. Xms = Xmx per Aikar (AlwaysPreTouch commits it up front).
+            jvmOpts = "-Xmx3G -Xms3G ${_gcOpts}";
             # Symlink individual jars (not the whole plugins/ dir) so plugins
             # can still create their own config/data folders next to them.
             # squaremap's web UI listens on :8080 (reachable over tailscale).
