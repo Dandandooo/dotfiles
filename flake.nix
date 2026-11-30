@@ -6,8 +6,6 @@
     # nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    nix-darwin.url = "github:LnL7/nix-darwin";
-
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -28,21 +26,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    ags.url = "github:Aylur/ags";
-    matugen.url = "github:InioX/matugen";
-
     minegrub-theme.url = "github:Lxtharia/minegrub-theme";
     minegrub-world-sel-theme.url = "github:Lxtharia/minegrub-world-sel-theme";
-
-    zen-browser.url = "github:MarceColl/zen-browser-flake";
-    firefox.url = "github:nix-community/flake-firefox-nightly";
-
-    hyprcursor.url = "github:hyprwm/hyprcursor";
-    hyprland.url = "github:hyprwm/hyprland";
-    hyprland-plugins = {
-      url = "github:hyprwm/hyprland-plugins";
-      inputs.hyprland.follows = "hyprland";
-    };
 
     nix-minecraft = {
       url = "github:Infinidoge/nix-minecraft";

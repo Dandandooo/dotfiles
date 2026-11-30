@@ -1,8 +1,4 @@
-{ inputs, pkgs, lib, config, ... }: let
-
-    hypr-plugins = inputs.hyprland-plugins.packages.${pkgs.system};
-
-in {
+{ pkgs, lib, config, ... }: {
     imports = [
         ./keybinds.nix
         ./lock.nix
@@ -20,12 +16,6 @@ in {
                 "systemctl --user start hyprland-session.target"
             ];
         };
-        plugins = [
-            # hypr-plugins.hy3
-            # hypr-plugins.hyprtrails
-            # hypr-plugins.borders-plus-plus
-        ];
-
         extraConfig = ''
             -- "Smart gaps": a lone tiled (or fullscreen) window fills the
             -- workspace with no gaps, border or rounding.

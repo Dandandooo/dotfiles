@@ -11,3 +11,7 @@ lazy-lock.json
 
 # For security reasons (secrets, passwords, etc.)
 fish_variables
+
+# Build caches / editor swap files
+.sass-cache/
+*.swp
