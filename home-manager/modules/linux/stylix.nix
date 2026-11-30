@@ -19,9 +19,9 @@
     #
     # };
     polarity = "dark";
-    # image = ../../../raw/.config/wallpapers/rose_pine_contourline.png;
-    # image = ../../../raw/.config/wallpapers/astronaut.jpg;
-    image = ../../../raw/.config/wallpapers/Cloudsnight.jpg;
+    # image = ../../../wallpapers/rose_pine_contourline.png;
+    # image = ../../../wallpapers/astronaut.jpg;
+    image = ../../../wallpapers/Cloudsnight.jpg;
 
     cursor = {
       package = pkgs.bibata-cursors;

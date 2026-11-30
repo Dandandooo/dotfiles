@@ -8,7 +8,6 @@
   imports = [
     ./modules/terminal
     ./modules/neovim
-    # ./modules/spotify.nix
     inputs.sops-nix.homeManagerModules.sops
   ];
 
@@ -69,12 +68,8 @@
 
   home.file = {
     wallpapers = {
-      source = ../raw/.config/wallpapers;
+      source = ../wallpapers;
       target = ".config/wallpapers";
-    };
-    fonts = {
-      source = ../raw/.config/fontconfig/fonts.conf;
-      target = ".config/fontconfig/fonts.conf";
     };
   };
 
