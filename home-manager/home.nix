@@ -72,10 +72,6 @@
       source = ../wallpapers;
       target = ".config/wallpapers";
     };
-    fonts = {
-      source = ../raw/.config/fontconfig/fonts.conf;
-      target = ".config/fontconfig/fonts.conf";
-    };
   };
 
   sops = {
