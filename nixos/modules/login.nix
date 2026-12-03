@@ -4,8 +4,8 @@
 {
   programs.hyprland.enable = true;
 
-  # Creates /etc/pam.d/hyprlock so it can check passwords. Look & feel lives in home-manager.
-  programs.hyprlock.enable = true;
+  # The lock screen is Noctalia's (home-manager); it authenticates against the stock
+  # `login` PAM service, so nothing to set up here.
 
   # Secret Service (org.freedesktop.secrets) for apps that store credentials in the keyring (Zed, etc.).
   # Unlocked with the login password via greetd's PAM.

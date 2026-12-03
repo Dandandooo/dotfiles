@@ -122,7 +122,10 @@
     enable = true;
     xwayland.enable = true;
   };
-  # greetd + noctalia-greeter + hyprlock + keyring: see modules/login.nix
+  # greetd + noctalia-greeter + keyring: see modules/login.nix
+
+  # freedesktop sound theme, used by Noctalia's notification/UI sounds at runtime.
+  xdg.sounds.enable = true;
 
   # TODO: Add screen sharing ability
   # TODO: set up screen capture
@@ -209,20 +212,14 @@
     obsidian
     zoom-us
 
-    # Desktop
-    hyprpaper
+    # Desktop (bar, launcher, notifications, wallpaper, lock: Noctalia via home-manager)
     xdg-desktop-portal-gtk
     xdg-desktop-portal-hyprland
     openrgb-with-all-plugins
-    eww
-    wofi
 
     bibata-cursors
     gsettings-desktop-schemas
     glib
-
-    # Notifications
-    dunst
 
     # Screen Capture
     grim
@@ -264,7 +261,7 @@
     enable = true;
     motherboard = "amd";
   };
-  # Let users read the RAPL energy counter (quickshell bar power indicator).
+  # Let users read the RAPL energy counter (Noctalia bar power plugin, dani/power).
   services.udev.extraRules = ''
     SUBSYSTEM=="powercap", ACTION=="add", RUN+="${pkgs.coreutils}/bin/chmod a+r /sys%p/energy_uj"
   '';

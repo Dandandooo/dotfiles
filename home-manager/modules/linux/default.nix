@@ -7,7 +7,7 @@
   imports = [
     # ./ags
     ./hyprland
-    ./quickshell
+    ./noctalia
     ./claude
     ./rex.nix
     ./stylix.nix

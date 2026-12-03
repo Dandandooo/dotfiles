@@ -25,7 +25,12 @@
 
         bind("M", exec("spotify"))
 
-        bind("R", exec("${pkgs.wofi}/bin/wofi --show drun"))
+        -- Noctalia IPC (`noctalia msg --help` lists every command)
+        local function noctalia(cmd) return exec("noctalia msg " .. cmd) end
+        bind("R", noctalia("panel-toggle launcher"))
+        bind("C", noctalia("panel-toggle control-center"))
+        bind("comma", noctalia("settings-toggle"))
+        bind("L", noctalia("session lock"))
 
         bind("G", exec("steam"))
         bind("D", exec("vesktop"))
@@ -50,18 +55,16 @@
         bind("mouse:272", hl.dsp.window.drag(), { mouse = true })
         bind("mouse:273", hl.dsp.window.resize(), { mouse = true })
 
-        -- media keys (no modifier)
-        hl.bind("XF86AudioMute", exec("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
-        hl.bind("XF86AudioPlay", exec("playerctl play-pause"))
-        hl.bind("XF86AudioNext", exec("playerctl next"))
-        hl.bind("XF86AudioPrev", exec("playerctl previous"))
+        -- media keys (no modifier); through Noctalia so its OSD shows
+        hl.bind("XF86AudioMute", noctalia("volume-mute"))
+        hl.bind("XF86AudioPlay", noctalia("media toggle"))
+        hl.bind("XF86AudioNext", noctalia("media next"))
+        hl.bind("XF86AudioPrev", noctalia("media previous"))
 
         -- volume (repeats while held)
-        local volUp = "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ +10%"
-        local volDown = "wpctl set-volume @DEFAULT_AUDIO_SINK@ -10%"
-        hl.bind("XF86AudioRaiseVolume", exec(volUp), { repeating = true })
-        hl.bind("XF86AudioLowerVolume", exec(volDown), { repeating = true })
-        bind("Page_Up", exec(volUp), { repeating = true })
-        bind("Page_Down", exec(volDown), { repeating = true })
+        hl.bind("XF86AudioRaiseVolume", noctalia("volume-up 10"), { repeating = true })
+        hl.bind("XF86AudioLowerVolume", noctalia("volume-down 10"), { repeating = true })
+        bind("Page_Up", noctalia("volume-up 10"), { repeating = true })
+        bind("Page_Down", noctalia("volume-down 10"), { repeating = true })
     '';
 }
