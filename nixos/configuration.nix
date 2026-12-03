@@ -122,7 +122,7 @@
     enable = true;
     xwayland.enable = true;
   };
-  # greetd autologin + hyprlock + keyring: see modules/login.nix
+  # greetd + noctalia-greeter + hyprlock + keyring: see modules/login.nix
 
   # TODO: Add screen sharing ability
   # TODO: set up screen capture

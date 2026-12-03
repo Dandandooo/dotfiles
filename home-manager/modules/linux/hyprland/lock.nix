@@ -38,7 +38,7 @@
     };
 
     # package = null: no systemd user service (hyprland's systemd integration is off, so its
-    # target never starts). hypridle and the autologin lock are launched from hyprland.start in default.nix.
+    # target never starts). hypridle is launched from hyprland.start in default.nix.
     services.hypridle = {
         enable = true;
         package = null;
