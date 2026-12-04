@@ -11,8 +11,7 @@
 #                  right one. Ignores resolution/scale.
 #
 # Everything is re-evaluated on config load/reload and whenever a monitor is
-# plugged in or unplugged. Quickshell's Workspaces.qml applies the same
-# count-based rule to the bar from its own screen list.
+# plugged in or unplugged.
 {
     wayland.windowManager.hyprland.extraConfig = lib.mkBefore ''
         -- Connected monitors, left-to-right order = sorted by output name

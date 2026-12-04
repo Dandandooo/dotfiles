@@ -19,9 +19,9 @@
     #
     # };
     polarity = "dark";
-    # image = ../../../raw/.config/wallpapers/rose_pine_contourline.png;
-    # image = ../../../raw/.config/wallpapers/astronaut.jpg;
-    image = ../../../raw/.config/wallpapers/Cloudsnight.jpg;
+    # image = ../../../wallpapers/rose_pine_contourline.png;
+    # image = ../../../wallpapers/astronaut.jpg;
+    image = ../../../wallpapers/Cloudsnight.jpg;
 
     cursor = {
       package = pkgs.bibata-cursors;
@@ -46,8 +46,6 @@
 
     targets = {
       hyprland.enable = false;
-      hyprland.hyprpaper.enable = true;
-      hyprpaper.enable = true;
 
       starship.enable = true;
       spicetify.enable = true;
@@ -66,14 +64,5 @@
       configPath = "${config.xdg.configHome}/mozilla/firefox";
     };
     vesktop.enable = true;
-  };
-  services.hyprpaper.enable = true;
-  services.dunst = {
-    enable = true;
-    settings = {
-      global = {
-        "corner_radius" = 20;
-      };
-    };
   };
 }

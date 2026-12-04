@@ -1,0 +1,11 @@
+id          = "dani/power"
+name        = "Power draw"
+version     = "1.0.0"
+plugin_api  = 3
+author      = "dani"
+icon        = "bolt"
+description = "Total CPU (RAPL) + GPU power draw, with a per-device breakdown on hover."
+
+[[widget]]
+id    = "power"
+entry = "widget.luau"

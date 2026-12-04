@@ -5,7 +5,6 @@
 in {
     imports = [
         ./keybinds.nix
-        ./lock.nix
         ./monitors.nix # outputs, scaling and workspace placement (runtime, hotplug-aware)
         # ./cursor.nix # managed by stylix now
     ];
@@ -45,11 +44,8 @@ in {
             })
 
             hl.on("hyprland.start", function()
-                hl.exec_cmd("hyprpaper")
-                hl.exec_cmd("qs")
-                hl.exec_cmd("hypridle")
-                -- HYPRLOCK_ON_START is only set by greetd's autologin (see lock.nix)
-                hl.exec_cmd('test -n "$HYPRLOCK_ON_START" && hyprlock') -- not [ ]: a leading [ is parsed as exec rules
+                -- bar, launcher, notifications, wallpaper, lock + idle (see ../noctalia)
+                hl.exec_cmd("noctalia")
             end)
 
             hl.env("GDK_BACKEND", "wayland")
@@ -99,10 +95,6 @@ in {
 
                 misc = {
                     force_default_wallpaper = -1,
-                    -- keep rendering (and sending frame callbacks to) surfaces under the lock screen.
-                    -- Otherwise hyprpaper, started alongside the autologin hyprlock, can't draw its
-                    -- wallpaper until after unlock. hyprlock's background is opaque, so nothing shows through.
-                    session_lock_xray = true,
                     vrr = 2, -- 2 = adaptive sync only in fullscreen apps (1 = always, causes desktop refresh swings)
                 },
 
@@ -119,7 +111,23 @@ in {
             hl.animation({ leaf = "workspaces",       enabled = true, speed = 6,  bezier = "default" })
             hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 4,  bezier = "default", style = "slidefadevert -100%" })
 
-            hl.window_rule({ match = { class = "wofi" }, stay_focused = true })
+            -- Noctalia's recommended Hyprland rules (docs.noctalia.dev, Compositor Settings → Hyprland):
+            -- it animates its own surfaces (Hyprland's layer animations on top glitch),
+            -- blur behind them, and float the settings window.
+            local noctalia_layers = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$"
+            hl.layer_rule({ name = "noctalia-no-anim", match = { namespace = noctalia_layers }, no_anim = true })
+            hl.layer_rule({
+                name = "noctalia-blur",
+                match = { namespace = noctalia_layers },
+                ignore_alpha = 0.5,
+                blur = true,
+                blur_popups = true,
+            })
+            hl.window_rule({
+                match = { class = "dev.noctalia.Noctalia" },
+                float = true,
+                size = "monitor_w*0.5625 monitor_h*0.85",
+            })
             hl.window_rule({ match = { class = "steap_app_291550" }, fullscreen = true })
             hl.window_rule({
                 match = { class = "firefox", title = "^Picture-in-Picture$" },
@@ -134,16 +142,4 @@ in {
             })
         '';
     };
-
-    services.hyprpaper = {
-        enable = true;
-        settings = let
-            wallpaper = builtins.toString config.stylix.image;
-        in {
-            preload = [ wallpaper ];
-            wallpaper = [ ",${wallpaper}" ];
-            splash = lib.mkForce true;
-        };
-    };
-
 }
