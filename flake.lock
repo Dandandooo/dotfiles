@@ -1107,6 +1107,26 @@
         "type": "github"
       }
     },
+    "oneclient": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796418033,
+        "narHash": "sha256-ATrYd9kCdi/5cm5Ye97Bb/0jbJnPZofOyXblXYUBLsU=",
+        "owner": "Polyfrost",
+        "repo": "OneLauncher",
+        "rev": "7a5d7cf590b5d8a9ce46bfebe803238bd0c64001",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Polyfrost",
+        "repo": "OneLauncher",
+        "type": "github"
+      }
+    },
     "pre-commit-hooks": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -1159,6 +1179,7 @@
         "nix-minecraft": "nix-minecraft",
         "nixpkgs": "nixpkgs_9",
         "nixvim": "nixvim",
+        "oneclient": "oneclient",
         "rex": "rex",
         "sops-nix": "sops-nix",
         "spicetify-nix": "spicetify-nix",

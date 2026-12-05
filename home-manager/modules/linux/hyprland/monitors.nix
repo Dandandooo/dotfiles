@@ -73,7 +73,9 @@
         local function apply_workspaces(mons, move_existing)
             if #mons == 0 then return end
             for i = 1, 10 do
-                hl.workspace_rule({ workspace = tostring(i), monitor = workspace_target(mons, i) })
+                -- persistent: keep 1-10 alive even with no windows, so the
+                -- Noctalia bar always lists them on their own monitor.
+                hl.workspace_rule({ workspace = tostring(i), monitor = workspace_target(mons, i), persistent = true })
             end
             -- Rules only apply when a workspace is created, so on hotplug
             -- also move the workspaces that already exist.
