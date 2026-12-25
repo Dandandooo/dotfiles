@@ -80,6 +80,28 @@
                 };
             };
         };
+
+        # Separate world for speedruns. Manual start only:
+        #   sudo systemctl start minecraft-server-speedrun
+        speedrun = {
+            enable = true;
+            autoStart = false;
+            package = pkgs.paperServers.paper-26_3;
+            whitelist = _whitelist;
+            # Override comes last so it wins over the shared difficulty.
+            serverProperties = _serverProperties // {
+                server-port = basePort;
+                difficulty = 3; # hard
+            };
+            jvmOpts = "-Xmx4G -Xms4G ${_gcOpts}";
+            files = _paperFiles;
+            symlinks = {
+                "plugins/Chunky.jar" = pkgs.fetchurl {
+                    url = "https://cdn.modrinth.com/data/fALzjamp/versions/RBuKjN4k/Chunky-Paper-1.5.66.jar";
+                    sha512 = "c67b14569b8624d8d4ca550f0a064703e144d388073b4c34a913c3bd34ea39351bef504542101d7f85b499b4de95c24d027a62ee64aad3f9a7051ae4bec80c52";
+                };
+            };
+        };
     };
 
 }

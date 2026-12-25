@@ -3,8 +3,9 @@
 {
   imports = [
     nix-minecraft.nixosModules.minecraft-servers
-    ./lbthieves.nix
-    ./paper.nix
+    ./custom.nix
+    ./vanilla.nix
+    ./web.nix
   ];
 
   nixpkgs.overlays = [
