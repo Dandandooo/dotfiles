@@ -129,5 +129,31 @@ in
         simulation-distance = 8;
       };
     };
+
+    # Landscapes Reimagined Genesis: Terralith worldgen, YUNG's/MES/MVS structures, Create + addons, questline. Fabric 1.20.1.
+    # https://modrinth.com/modpack/landscapes-reimagined-genesis
+    # Manual start: sudo systemctl start minecraft-server-genesis
+    genesis = let
+      pack = modrinth {
+        url = "https://cdn.modrinth.com/data/MdznSbKA/versions/sNVLpajC/Landscapes%20Reimagined%20-%20Genesis%20v3.3.0.mrpack";
+        hash = "sha256-AITwMf4vtdrXiPoWQSKLSOKxQW6kgtoppttt8D/3J3k=";
+      };
+      deps = pack.manifest.dependencies;
+    in mkPackServer {
+      inherit pack;
+      package = pkgs.fabricServers."fabric-${lib.replaceStrings [ "." ] [ "_" ] deps.minecraft}".override {
+        loaderVersion = deps.fabric-loader;
+      };
+      port = basePort + 3;
+      motd = "§o§7Landscapes Reimagined: Genesis§r";
+      # patchouli_books = guide books. kubejs scripts may write to their own directory.
+      link = [ "mods" "patchouli_books" ];
+      copy = [ "config" "kubejs" ];
+      serverProperties = {
+        difficulty = "normal";
+        view-distance = 12;
+        simulation-distance = 8;
+      };
+    };
   };
 }
