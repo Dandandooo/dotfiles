@@ -49,6 +49,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # OneClient Minecraft launcher (official flake, auto-bumped upstream; x86_64-linux only).
+    oneclient = {
+      url = "github:Polyfrost/OneLauncher";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Rex has no stable release yet; preview is the newest tagged channel.
     rex.url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
 

@@ -20,6 +20,9 @@
 
     dotnet-sdk_8
     amdgpu_top
+  ] ++ lib.optionals stdenv.hostPlatform.isx86_64 [
+    # OneClient Minecraft launcher (official flake, x86_64 only). Update: `nix flake update oneclient`.
+    inputs.oneclient.packages.${stdenv.hostPlatform.system}.default
   ];
 
   # Linux only: on macOS (dani@brick) Zed is the self-updating Zed.app, and the
